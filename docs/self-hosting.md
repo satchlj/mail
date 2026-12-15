@@ -29,7 +29,7 @@ curl -fsSL https://raw.githubusercontent.com/satchlj/mail/main/deploy/linux/inst
   | sudo sh -s -- --from-github satchlj/mail
 ```
 
-Or build from source on macOS or Linux (requires Go 1.24+ and Node 22+):
+Or build from source on macOS or Linux (requires Go 1.24+ and Node 24+):
 
 ```sh
 deploy/linux/package-release.sh amd64   # or arm64

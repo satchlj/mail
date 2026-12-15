@@ -8,7 +8,7 @@ Download the latest APK from GitHub Releases (or track `github.com/satchlj/mail`
 
 ## Building from Source
 
-Prerequisites: Node.js 22+, JDK 21, and Android SDK (API 36).
+Prerequisites: Node.js 24+, JDK 21, and Android SDK (API 37).
 
 ```sh
 cd web

@@ -42,7 +42,7 @@ cd mail-<version>-linux-amd64
 sudo ./install.sh
 ```
 
-Or build directly from a git checkout on the host (requires Go 1.24+ and Node 22+):
+Or build directly from a git checkout on the host (requires Go 1.24+ and Node 24+):
 ```sh
 deploy/linux/package-release.sh
 tar -xzf build/dist/mail-*-linux-*.tar.gz

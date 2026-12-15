@@ -58,7 +58,7 @@ Hand your coding agent [deploy/linux/INSTALL.md](deploy/linux/INSTALL.md). It us
 
 ## Building from Source
 
-Requires Go 1.24+ and Node.js 22+:
+Requires Go 1.24+ and Node.js 24+:
 
 ```sh
 # Build Linux release tarball (amd64 or arm64)
