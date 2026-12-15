@@ -1,0 +1,22 @@
+node_modules/
+.svelte-kit/
+build/
+# deploy/web-deploy.sh: web/build is a symlink into builds/
+/build
+/builds/
+build-android/
+build-stage/
+
+# Playwright e2e
+/test-results/
+/playwright-report/
+/blob-report/
+/.playwright/
+
+# Android/Firebase local configuration and build outputs.
+.env.android.local
+android/app/google-services.json
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties

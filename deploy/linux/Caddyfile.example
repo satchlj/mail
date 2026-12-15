@@ -1,0 +1,19 @@
+# Example Caddy reverse proxy with built-in HTTP Basic Auth.
+# Generate the bcrypt password hash with: caddy hash-password
+#
+# For SSO (Authelia / Authentik), replace basic_auth with forward_auth.
+# Do NOT expose mail-api directly without authentication in front.
+
+mail.example.com {
+	# Let browser/Capacitor CORS preflights reach mail-api without
+	# requiring credentials on OPTIONS.
+	@not_preflight not method OPTIONS
+	basic_auth @not_preflight {
+		alice $2a$14$REPLACE_WITH_CADDY_HASH_PASSWORD_OUTPUT
+	}
+
+	reverse_proxy 127.0.0.1:8377 {
+		# Keep SSE (/api/events) flushing immediately.
+		flush_interval -1
+	}
+}

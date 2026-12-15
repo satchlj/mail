@@ -1,0 +1,23 @@
+[Unit]
+Description=Mail Sync Daemon (%i)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=%i
+Group=%i
+Environment=UNIFIED_MAIL_CONFIG=/home/%i/.config/unified-mail/%i.json
+ExecStart=/usr/local/bin/mail-sync daemon
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+
+# Hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/home/%i/.mail /home/%i/.local/state/unified-mail
+
+[Install]
+WantedBy=multi-user.target

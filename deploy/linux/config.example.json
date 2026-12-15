@@ -1,0 +1,47 @@
+{
+  "instance": "alice",
+  "mail_root": "~/.mail",
+  "notmuch_config": "~/.notmuch-config",
+  "state_dir": "~/.local/state/unified-mail",
+  "port": 8377,
+  "sync_interval_seconds": 120,
+  "public_origin": "https://mail.example.com",
+  "gmail_oauth_client": "~/.config/unified-mail/gmail-oauth-client.json",
+  "own_addresses": [
+    "alice@gmail.com",
+    "alice@example.com"
+  ],
+  "accounts": [
+    {
+      "name": "gmail",
+      "kind": "lieer",
+      "tag": "gmail",
+      "addresses": ["alice@gmail.com"],
+      "label": "Gmail",
+      "short_label": "gmail",
+      "display_name": "Alice Example",
+      "lieer_dir": "account.gmail",
+      "send_argv": ["gmi", "send", "-t", "-C", "{mail_root}/account.gmail"]
+    },
+    {
+      "name": "imap",
+      "kind": "mbsync",
+      "tag": "imap",
+      "addresses": ["alice@example.com"],
+      "label": "Example Mail",
+      "short_label": "work",
+      "display_name": "Alice Example",
+      "channel": "example",
+      "mbsync_config": "~/.mbsyncrc",
+      "folders": {
+        "inbox": "INBOX",
+        "archive": "Archive",
+        "sent": "Sent",
+        "drafts": "Drafts",
+        "junk": "Junk",
+        "trash": "Trash"
+      },
+      "send_argv": ["msmtp", "--account=example", "--read-envelope-from", "--read-recipients"]
+    }
+  ]
+}

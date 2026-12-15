@@ -1,0 +1,22 @@
+[Unit]
+Description=Mail API (%i)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=%i
+Group=%i
+Environment=UNIFIED_MAIL_CONFIG=/home/%i/.config/unified-mail/%i.json
+ExecStart=/usr/local/bin/mail-api --web-root /usr/local/share/mail/web
+Restart=on-failure
+RestartSec=3
+
+# Hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/home/%i/.mail /home/%i/.local/state/unified-mail /home/%i/.config/unified-mail
+
+[Install]
+WantedBy=multi-user.target

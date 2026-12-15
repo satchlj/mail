@@ -1,0 +1,6 @@
+server/.venv/
+__pycache__/
+.claude/settings.local.json
+.agents/
+skills-lock.json
+build/

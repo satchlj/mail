@@ -1,0 +1,9 @@
+#!/bin/sh
+# Install to <mail_root>/.notmuch/hooks/post-new (chmod +x).
+# Tags each account by its maildir folder (tags MUST match config.json),
+# then removes the transient `new` tag.
+set -eu
+
+notmuch tag +gmail -- 'path:account.gmail/** and not tag:gmail'
+notmuch tag +imap  -- 'path:account.imap/** and not tag:imap'
+notmuch tag -new   -- tag:new

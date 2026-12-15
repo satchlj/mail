@@ -1,0 +1,107 @@
+apply plugin: 'com.android.application'
+
+def keystorePath = System.getenv("ANDROID_KEYSTORE_FILE")
+def keystorePassword = System.getenv("ANDROID_KEYSTORE_PASSWORD")
+def keyAliasEnv = System.getenv("ANDROID_KEY_ALIAS") ?: "mail-release"
+def keyPasswordEnv = System.getenv("ANDROID_KEY_PASSWORD") ?: keystorePassword
+def hasReleaseKeystore = keystorePath && keystorePassword && new File(keystorePath).isFile()
+
+android {
+    namespace = "com.satchlj.mail"
+    compileSdk = rootProject.ext.compileSdkVersion
+    // Pin AGP 9.2's default NDK so release builds can extract symbols from
+    // transitive native libraries reproducibly on developer machines and CI.
+    ndkVersion = "28.2.13676358"
+    defaultConfig {
+        applicationId "com.satchlj.mail"
+        minSdkVersion rootProject.ext.minSdkVersion
+        targetSdkVersion rootProject.ext.targetSdkVersion
+        versionCode 1
+        versionName "0.1.0"
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        ndk {
+            debugSymbolLevel = 'FULL'
+        }
+        aaptOptions {
+            ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
+        }
+    }
+    signingConfigs {
+        release {
+            if (hasReleaseKeystore) {
+                storeFile file(keystorePath)
+                storePassword keystorePassword
+                keyAlias keyAliasEnv
+                keyPassword keyPasswordEnv
+            }
+        }
+    }
+    buildTypes {
+        release {
+            if (hasReleaseKeystore) {
+                signingConfig = signingConfigs.release
+            }
+            minifyEnabled true
+            shrinkResources = true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+}
+
+dependencies {
+    implementation fileTree(include: ['*.jar'], dir: 'libs')
+    implementation "androidx.appcompat:appcompat:$androidxAppCompatVersion"
+    implementation "androidx.coordinatorlayout:coordinatorlayout:$androidxCoordinatorLayoutVersion"
+    implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
+    // Firebase Messaging pulls DataStore transitively. 1.2.1 ships the native
+    // shared-counter library with symbols (and fixes its R8 optimized-build
+    // integration), allowing AGP to embed useful native metadata for Play.
+    implementation "androidx.datastore:datastore-preferences:1.2.1"
+    implementation project(':capacitor-android')
+    testImplementation "junit:junit:$junitVersion"
+    androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
+    androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
+}
+
+apply from: 'capacitor.build.gradle'
+
+def servicesJSON = file('google-services.json')
+if (servicesJSON.isFile() && servicesJSON.length() > 0) {
+    apply plugin: 'com.google.gms.google-services'
+} else {
+    tasks.configureEach {
+        if (name == 'preReleaseBuild') doFirst {
+            throw new GradleException("Android release builds require app/google-services.json. See ANDROID.md.")
+        }
+    }
+}
+
+// Keep future Play uploads honest: a successful release build must contain
+// both kinds of crash metadata. This catches a dependency/toolchain regression
+// before an AAB reaches the Console and produces the same warnings again.
+afterEvaluate {
+    tasks.named('bundleRelease').configure {
+        doLast {
+            def bundle = file("$buildDir/outputs/bundle/release/app-release.aab")
+            def zip = new java.util.zip.ZipFile(bundle)
+            try {
+                def names = zip.entries().collect { it.name }
+                def hasMapping = names.any {
+                    it.startsWith('BUNDLE-METADATA/com.android.tools.build.obfuscation/')
+                }
+                def hasNativeSymbols = names.any {
+                    it.startsWith('BUNDLE-METADATA/com.android.tools.build.debugsymbols/')
+                }
+                if (!hasMapping || !hasNativeSymbols) {
+                    throw new GradleException(
+                        "Release AAB is missing Play crash metadata " +
+                        "(mapping=${hasMapping}, nativeSymbols=${hasNativeSymbols})."
+                    )
+                }
+                logger.lifecycle("Verified Play crash metadata: R8 mapping + native symbols embedded.")
+            } finally {
+                zip.close()
+            }
+        }
+    }
+}

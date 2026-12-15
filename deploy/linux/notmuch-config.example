@@ -1,0 +1,19 @@
+# Example ~/.notmuch-config for a Linux self-hosted instance.
+# Keep database.path in sync with mail_root in config.json.
+[database]
+path=/home/alice/.mail
+
+[user]
+name=Alice Example
+primary_email=alice@example.com
+other_email=alice@gmail.com;
+
+[new]
+tags=new
+ignore=/.*[.](json|lock|bak)$/;.mbsyncstate;.mbsyncstate.new;.mbsyncstate.journal;.mbsyncstate.lock;.uidvalidity
+
+[search]
+exclude_tags=deleted;spam;
+
+[maildir]
+synchronize_flags=true
