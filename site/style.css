@@ -310,6 +310,15 @@ section {
 	margin-bottom: 52px;
 }
 
+.prose p {
+	margin: 0 0 18px;
+	color: var(--ink-soft);
+}
+
+.prose p:last-child {
+	margin-bottom: 0;
+}
+
 h2 {
 	font-family: "Inter Tight", sans-serif;
 	font-size: 12px;
