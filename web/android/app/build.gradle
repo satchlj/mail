@@ -69,11 +69,7 @@ def servicesJSON = file('google-services.json')
 if (servicesJSON.isFile() && servicesJSON.length() > 0) {
     apply plugin: 'com.google.gms.google-services'
 } else {
-    tasks.configureEach {
-        if (name == 'preReleaseBuild') doFirst {
-            throw new GradleException("Android release builds require app/google-services.json. See ANDROID.md.")
-        }
-    }
+    logger.lifecycle("google-services.json not found — building without Firebase push (optional for self-hosted).")
 }
 
 // Keep future Play uploads honest: a successful release build must contain
