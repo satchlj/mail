@@ -35,7 +35,13 @@ Optional (only needed for PDF export): install `chromium` or `google-chrome`.
 
 ## 2. Install Binaries, Web UI, and Systemd Units
 
-From a release tarball:
+Recommended (downloads the latest GitHub Release tarball, verifies `SHA256SUMS`, and installs binaries + web UI + systemd units):
+```sh
+curl -fsSL https://raw.githubusercontent.com/satchlj/mail/main/deploy/linux/install.sh \
+  | sudo sh -s -- --from-github satchlj/mail
+```
+
+Or from a manually downloaded release tarball:
 ```sh
 tar -xzf mail-<version>-linux-amd64.tar.gz
 cd mail-<version>-linux-amd64

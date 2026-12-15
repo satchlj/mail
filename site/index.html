@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Mail — by satchlj</title>
+		<meta
+			name="description"
+			content="A fast, calm, self-hosted web and Android inbox for Gmail and IMAP, built on notmuch, lieer, and mbsync."
+		/>
+		<meta property="og:title" content="Mail — by satchlj" />
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content="https://mail.satchlj.com/" />
+		<meta
+			property="og:description"
+			content="One fast, self-hosted inbox for Gmail and IMAP on Linux, web, and Android."
+		/>
+		<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+		<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png" />
+		<link rel="apple-touch-icon" href="/assets/icon-192.png" />
+		<link
+			rel="preload"
+			href="/assets/fonts/serif/SourceSerif4Variable-Roman.otf.woff2"
+			as="font"
+			type="font/woff2"
+			crossorigin="anonymous"
+		/>
+		<link
+			rel="preload"
+			href="/assets/fonts/inter-tight/InterTight-latin.woff2"
+			as="font"
+			type="font/woff2"
+			crossorigin="anonymous"
+		/>
+		<link
+			rel="preload"
+			href="/assets/fonts/jetbrains-mono/JetBrainsMono-latin.woff2"
+			as="font"
+			type="font/woff2"
+			crossorigin="anonymous"
+		/>
+		<link rel="stylesheet" href="/style.css" />
+	</head>
+	<body>
+		<div class="wrap">
+			<header class="mast">
+				<div class="brand-group">
+					<a class="brand" href="/">
+						<img class="brand-icon" src="/assets/favicon.svg" alt="" width="24" height="24" />
+						<span class="wordmark">Mail</span>
+					</a>
+					<a class="byline" href="https://satchlj.com/">by satchlj</a>
+				</div>
+				<nav aria-label="Primary">
+					<ul class="nav">
+						<li><a href="#install">Install</a></li>
+						<li><a href="#downloads">Downloads</a></li>
+						<li><a href="https://github.com/satchlj/mail">GitHub</a></li>
+					</ul>
+				</nav>
+			</header>
+
+			<div class="ornament" aria-hidden="true">
+				<span class="hair"></span>
+				<span class="dot"></span>
+			</div>
+
+			<main>
+				<section class="hero">
+					<h1>One fast inbox for Gmail and IMAP.</h1>
+					<p class="lede">
+						A quiet, self-hosted web and Android mail client for Linux, built on
+						<code>notmuch</code>, <code>lieer</code>, and <code>mbsync</code>. No Docker required,
+						no third-party cloud, and your mail stays in plain Maildir on disk.
+					</p>
+					<div class="actions">
+						<a class="btn" href="#install">Install on Linux</a>
+						<a class="action-link" href="https://github.com/satchlj/mail/releases/latest">
+							Android APK (v0.1.0)
+						</a>
+						<a class="action-link" href="https://github.com/satchlj/mail">Source on GitHub</a>
+					</div>
+				</section>
+
+				<div class="showcase">
+					<figure>
+						<picture>
+							<source media="(prefers-color-scheme: dark)" srcset="/assets/inbox-dark.png" />
+							<img
+								src="/assets/inbox-light.png"
+								alt="Mail unified inbox showing Gmail and Work accounts with keyboard-first layout, unread counts, and live sync status."
+								width="2360"
+								height="1400"
+							/>
+						</picture>
+						<figcaption>Unified inbox across Gmail and IMAP accounts, light and dark.</figcaption>
+					</figure>
+				</div>
+
+				<section aria-labelledby="features-heading">
+					<h2 id="features-heading">What it does</h2>
+					<div class="features">
+						<div class="feature">
+							<h3>Gmail &amp; IMAP together</h3>
+							<p>
+								Syncs Gmail natively with <code>lieer</code> and standard IMAP accounts with
+								<code>mbsync</code> + <code>msmtp</code>, indexed instantaneously by
+								<code>notmuch</code>.
+							</p>
+						</div>
+						<div class="feature">
+							<h3>Browser Gmail OAuth</h3>
+							<p>
+								Connect and re-authorize Google accounts directly from Settings—no SSH port
+								forwarding or local desktop browser required on headless servers.
+							</p>
+						</div>
+						<div class="feature">
+							<h3>Web PWA &amp; Android</h3>
+							<p>
+								Zero-dependency VAPID Web Push works in any modern browser, alongside a signed
+								self-hosted Android APK (<code>com.satchlj.mail</code>) supporting Basic Auth,
+								OIDC, or Tailscale.
+							</p>
+						</div>
+						<div class="feature">
+							<h3>Made for humans &amp; agents</h3>
+							<p>
+								Ships with an interactive <code>mail-sync init</code> wizard, structured
+								<code>mail-sync doctor --json</code> diagnostics, a JSON CLI
+								(<code>mail-cli</code>), and an optional MCP server.
+							</p>
+						</div>
+					</div>
+				</section>
+
+				<section id="install" aria-labelledby="install-heading">
+					<h2 id="install-heading">Install on bare-metal Linux</h2>
+					<div class="tabs">
+						<div class="tab-list" role="tablist" aria-label="Install method">
+							<button
+								class="tab"
+								role="tab"
+								id="tab-agent"
+								aria-selected="true"
+								aria-controls="panel-agent"
+								type="button"
+							>
+								With an AI agent
+							</button>
+							<button
+								class="tab"
+								role="tab"
+								id="tab-manual"
+								aria-selected="false"
+								aria-controls="panel-manual"
+								type="button"
+							>
+								Manual (Debian / Ubuntu)
+							</button>
+						</div>
+						<button class="copy-btn" id="copy-btn" type="button">Copy</button>
+					</div>
+
+					<div id="panel-agent" role="tabpanel" aria-labelledby="tab-agent">
+						<pre><code id="code-agent">Read https://mail.satchlj.com/install.md and set up Mail on this Linux server.</code></pre>
+						<p class="install-note">
+							<a href="/install.md">install.md</a> is written for both humans and coding agents,
+							using <code>mail-sync init --non-interactive</code> and
+							<code>mail-sync doctor --json</code> to verify every step.
+						</p>
+					</div>
+
+					<div id="panel-manual" role="tabpanel" aria-labelledby="tab-manual" hidden>
+						<pre><code id="code-manual">sudo apt-get update &amp;&amp; sudo apt-get install -y notmuch isync msmtp ca-certificates pipx
+pipx install lieer &amp;&amp; pipx ensurepath   # only needed for Gmail
+
+curl -fsSL https://raw.githubusercontent.com/satchlj/mail/main/deploy/linux/install.sh \
+  | sudo sh -s -- --from-github satchlj/mail
+
+mail-sync init
+mail-sync doctor "$(whoami)"
+sudo systemctl enable --now "mail-api@$(whoami)" "mail-sync@$(whoami)"</code></pre>
+						<p class="install-note">
+							Put Caddy, nginx, or Tailscale Serve with authentication in front of
+							<code>127.0.0.1:8377</code>. See the
+							<a href="https://github.com/satchlj/mail/blob/main/docs/self-hosting.md"
+								>self-hosting guide</a
+							>
+							for reverse-proxy and Gmail OAuth steps.
+						</p>
+					</div>
+				</section>
+
+				<section id="downloads" aria-labelledby="downloads-heading">
+					<h2 id="downloads-heading">Downloads · v0.1.0</h2>
+					<ul class="dl-list">
+						<li>
+							<a
+								href="https://github.com/satchlj/mail/releases/download/v0.1.0/mail-v0.1.0-linux-amd64.tar.gz"
+							>
+								Linux x86_64 bundle
+							</a>
+							<span class="dl-meta">mail-api, mail-sync, mail-cli, mail-mcp + web UI</span>
+						</li>
+						<li>
+							<a
+								href="https://github.com/satchlj/mail/releases/download/v0.1.0/mail-v0.1.0-linux-arm64.tar.gz"
+							>
+								Linux ARM64 bundle
+							</a>
+							<span class="dl-meta">Raspberry Pi, Ampere, AWS Graviton</span>
+						</li>
+						<li>
+							<a
+								href="https://github.com/satchlj/mail/releases/download/v0.1.0/mail-v0.1.0-android.apk"
+							>
+								Android APK (<code>com.satchlj.mail</code>)
+							</a>
+							<span class="dl-meta">Signed · Obtainium-ready</span>
+						</li>
+						<li>
+							<a href="https://github.com/satchlj/mail/releases/download/v0.1.0/SHA256SUMS">
+								SHA256SUMS
+							</a>
+							<span class="dl-meta">Release checksums</span>
+						</li>
+					</ul>
+				</section>
+			</main>
+
+			<footer class="foot">
+				<span>© 2026 Satya Benson · MIT License</span>
+				<div class="links">
+					<a href="https://satchlj.com/">satchlj.com</a>
+					<a href="https://github.com/satchlj/mail">GitHub</a>
+					<a href="https://github.com/satchlj/mail/releases">Releases</a>
+					<a href="/install.md">install.md</a>
+				</div>
+			</footer>
+		</div>
+
+		<script>
+			(function () {
+				const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+				const copyBtn = document.getElementById('copy-btn');
+				let activeCode = document.getElementById('code-agent');
+
+				function selectTab(tab) {
+					tabs.forEach((t) => {
+						const selected = t === tab;
+						t.setAttribute('aria-selected', String(selected));
+						const panel = document.getElementById(t.getAttribute('aria-controls'));
+						if (panel) panel.hidden = !selected;
+					});
+					activeCode = document.getElementById(tab.id === 'tab-agent' ? 'code-agent' : 'code-manual');
+					if (copyBtn) copyBtn.textContent = 'Copy';
+				}
+
+				tabs.forEach((tab) => tab.addEventListener('click', () => selectTab(tab)));
+
+				if (copyBtn) {
+					copyBtn.addEventListener('click', async () => {
+						if (!activeCode) return;
+						try {
+							await navigator.clipboard.writeText(activeCode.textContent || '');
+							copyBtn.textContent = 'Copied';
+							setTimeout(() => (copyBtn.textContent = 'Copy'), 1600);
+						} catch {
+							copyBtn.textContent = 'Failed';
+						}
+					});
+				}
+			})();
+		</script>
+	</body>
+</html>
