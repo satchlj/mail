@@ -219,9 +219,9 @@ a:hover {
 
 .hero h1 {
 	font-weight: 600;
-	font-size: clamp(32px, 5vw, 42px);
-	line-height: 1.18;
-	letter-spacing: -0.025em;
+	font-size: clamp(26px, 3.8vw, 33px);
+	line-height: 1.24;
+	letter-spacing: -0.02em;
 	margin: 0 0 16px;
 }
 
