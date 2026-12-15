@@ -319,6 +319,11 @@ section {
 	margin-bottom: 0;
 }
 
+.section-intro {
+	margin: 0 0 20px;
+	color: var(--ink-soft);
+}
+
 h2 {
 	font-family: "Inter Tight", sans-serif;
 	font-size: 12px;
